@@ -1,0 +1,9 @@
+name = "plantae-worker"
+main = "worker/index.js"
+compatibility_date = "2024-01-01"
+
+# Rotas: o worker responde em /api/*
+# Configure após criar o Pages project
+# [[routes]]
+# pattern = "plantae.pages.dev/api/*"
+# zone_name = "pages.dev"
