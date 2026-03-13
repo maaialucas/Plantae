@@ -33,32 +33,12 @@
       color: var(--white);
       min-height: 100vh;
       overflow-x: hidden;
-      cursor: none;
+      
     }
 
-    /* ─── CURSOR ─────────────────────────────────────────── */
-    .cursor {
-      width: 10px; height: 10px;
-      background: var(--gold);
-      border-radius: 50%;
-      position: fixed;
-      top: 0; left: 0;
-      pointer-events: none;
-      z-index: 9999;
-      transition: transform 0.15s ease, opacity 0.2s;
-      mix-blend-mode: difference;
-    }
-    .cursor-ring {
-      width: 36px; height: 36px;
-      border: 1.5px solid var(--gold);
-      border-radius: 50%;
-      position: fixed;
-      top: 0; left: 0;
-      pointer-events: none;
-      z-index: 9998;
-      transition: transform 0.35s cubic-bezier(.16,1,.3,1), width 0.3s, height 0.3s, opacity 0.2s;
-      opacity: 0.5;
-    }
+    
+    
+    
 
     /* ─── CANVAS PARTICLES ───────────────────────────────── */
     #canvas {
@@ -233,6 +213,7 @@
     .search-input::placeholder { color: var(--muted); }
 
     .search-btn {
+      cursor: pointer;
       flex-shrink: 0;
       background: var(--gold);
       color: var(--ink);
@@ -243,7 +224,7 @@
       font-size: 0.88rem;
       font-weight: 700;
       letter-spacing: 0.5px;
-      cursor: none;
+      
       transition: background 0.2s, transform 0.15s;
       display: flex;
       align-items: center;
@@ -274,6 +255,7 @@
     }
 
     .tag {
+      cursor: pointer;
       background: transparent;
       border: 1px solid var(--border);
       border-radius: 100px;
@@ -282,7 +264,7 @@
       font-size: 0.8rem;
       font-weight: 500;
       color: var(--off);
-      cursor: none;
+      
       transition: all 0.2s;
     }
 
@@ -532,6 +514,7 @@
 
     /* Back btn */
     .back-btn {
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -544,7 +527,7 @@
       font-size: 0.82rem;
       font-weight: 500;
       color: var(--off);
-      cursor: none;
+      
       transition: all 0.2s;
     }
 
@@ -607,6 +590,7 @@
     }
 
     .error-retry {
+      cursor: pointer;
       margin-top: 8px;
       background: transparent;
       border: 1px solid var(--border);
@@ -615,7 +599,7 @@
       padding: 10px 24px;
       font-family: 'Syne', sans-serif;
       font-size: 0.82rem;
-      cursor: none;
+      
       transition: all 0.2s;
     }
 
@@ -665,46 +649,7 @@
 </head>
 <body>
 
-  <!-- Custom cursor -->
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
-
-  <!-- Particle canvas -->
-  <canvas id="canvas"></canvas>
-
-  <!-- Nav -->
-  <nav>
-    <div class="nav-logo">
-      <span class="nav-logo-mark">Plantae</span>
-      <span class="nav-logo-sub">Guia</span>
-    </div>
-    <span class="nav-badge">IA · Botânica</span>
-  </nav>
-
-  <!-- Main -->
-  <div class="wrap">
-
-    <!-- Hero -->
-    <section class="hero" id="heroSection">
-      <div class="hero-eyebrow">Cuidados de plantas</div>
-      <h1 class="hero-title">
-        Toda planta<br/>
-        merece <em>atenção</em>.
-      </h1>
-      <p class="hero-sub">
-        Digite o nome de qualquer planta e descubra como cultivá-la com sabedoria.
-      </p>
-
-      <div class="search-outer">
-        <div class="search-box">
-          <i class="search-icon">✦</i>
-          <input id="plantInput" class="search-input" type="text"
-            placeholder="Ex: orquídea, samambaia, aloe vera…" autocomplete="off"/>
-          <button class="search-btn" onclick="searchPlant()">
-            Explorar <span>→</span>
-          </button>
-        </div>
-      </div>
+  
 
       <div class="tags">
         <span class="tag-label">Popular</span>
@@ -795,17 +740,7 @@
   </footer>
 
   <script>
-  /* ── CURSOR ── */
-  const cursor = document.getElementById('cursor');
-  const ring   = document.getElementById('cursorRing');
-  let mx=0, my=0, rx=0, ry=0;
-  document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; });
-  (function loop() {
-    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
-    cursor.style.transform = `translate(${mx-5}px,${my-5}px)`;
-    ring.style.transform   = `translate(${rx-18}px,${ry-18}px)`;
-    requestAnimationFrame(loop);
-  })();
+  
   document.querySelectorAll('button,.tag,.back-btn,.error-retry').forEach(el => {
     el.addEventListener('mouseenter', () => { ring.style.width='52px'; ring.style.height='52px'; ring.style.opacity='0.8'; });
     el.addEventListener('mouseleave', () => { ring.style.width='36px'; ring.style.height='36px'; ring.style.opacity='0.5'; });
