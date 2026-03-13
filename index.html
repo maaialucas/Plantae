@@ -904,7 +904,7 @@
 
   /* ── API CALL ── */
   async function fetchCare(plant) {
-    const res = await fetch('/api/plant', {
+    const res = await fetch('https://plantae-worker.lucas-f87.workers.dev/api/plant'
       method: 'POST',
       headers: {'Content-Type':'application/json'},
       body: JSON.stringify({ plant })
